@@ -1,0 +1,373 @@
+﻿<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Search and Discover - CampusConnect</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#047857",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#191022",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style data-stitch-css-vh="08cd4b111bbde276===
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ">
+    body {
+      min-height: max(884px, 884px);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-[884px] pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="flex items-center p-4 pb-2 justify-between">
+<a href="../user_profile/code.html" class="flex size-12 shrink-0 items-center" aria-label="Profile">
+<div class="bg-gradient-to-tr from-primary to-purple-400 aspect-square rounded-full size-10 flex items-center justify-center shadow-lg shadow-primary/20" data-alt="Abstract purple gradient circular profile avatar">
+<span class="material-symbols-outlined text-white text-xl">person</span>
+</div>
+</a>
+<h2 class="text-slate-900 dark:text-white text-lg font-extrabold leading-tight tracking-[-0.015em] flex-1 text-center">Search and Discover</h2>
+<div class="flex w-12 items-center justify-end">
+<a href="../notifications_center/code.html" class="flex size-10 cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white transition-colors active:scale-95" aria-label="Notifications">
+<span class="material-symbols-outlined" style="font-size: 24px;">notifications</span>
+</a>
+</div>
+</div>
+<!-- Search Bar -->
+<div class="px-4 py-3">
+<label class="flex flex-col min-w-40 h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full shadow-sm bg-slate-200 dark:bg-[#302839] focus-within:ring-2 focus-within:ring-primary/50">
+<div class="text-slate-400 dark:text-[#ab9db9] flex border-none items-center justify-center pl-4 rounded-l-xl">
+<span class="material-symbols-outlined" style="font-size: 20px;">search</span>
+</div>
+<input id="discover-search-input" type="text" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden bg-transparent text-slate-900 dark:text-white focus:outline-0 focus:ring-0 border-none h-full placeholder:text-slate-400 dark:placeholder:text-[#ab9db9] px-2 text-base font-medium leading-normal" placeholder="Campus, clubs, or topics..." value>
+<button id="discover-search-clear" type="button" class="hidden items-center justify-center pr-3 text-slate-400 hover:text-white transition-colors" aria-label="Clear search">
+<span class="material-symbols-outlined" style="font-size: 20px;">close</span>
+</button>
+</div>
+</label>
+</div>
+</header>
+<main class="max-w-md mx-auto">
+<!-- Trending Topics Section -->
+<section class="mt-2">
+<div class="flex items-center justify-between px-4 pb-2 pt-4">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Trending Topics</h3>
+<button id="see-all-topics-btn" type="button" class="text-emerald-400 text-sm font-semibold hover:text-emerald-300 transition-colors">See all</button>
+</div>
+<div id="topics-container" class="flex gap-2 p-4 flex-wrap overflow-x-hidden">
+<button type="button" data-topic="examseason" class="topic-chip flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-slate-100 dark:bg-[#302839] border border-transparent px-4 active:scale-95 transition-all cursor-pointer">
+<span class="text-slate-600 dark:text-white text-sm font-medium">#ExamSeason</span>
+</button>
+<button type="button" data-topic="campuscoffee" class="topic-chip flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-slate-100 dark:bg-[#302839] border border-transparent px-4 active:scale-95 transition-all cursor-pointer">
+<span class="text-slate-600 dark:text-white text-sm font-medium">#CampusCoffee</span>
+</button>
+<button type="button" data-topic="hackathon2024" class="topic-chip flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-slate-100 dark:bg-[#302839] border border-transparent px-4 active:scale-95 transition-all cursor-pointer">
+<span class="text-slate-600 dark:text-white text-sm font-medium">#Hackathon2024</span>
+</button>
+<button type="button" data-topic="freshersweek" class="topic-chip flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-slate-100 dark:bg-[#302839] border border-transparent px-4 active:scale-95 transition-all cursor-pointer">
+<span class="text-slate-600 dark:text-white text-sm font-medium">#FreshersWeek</span>
+</button>
+<button type="button" data-topic="dormlife" class="topic-chip flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-slate-100 dark:bg-[#302839] border border-transparent px-4 active:scale-95 transition-all cursor-pointer">
+<span class="text-slate-600 dark:text-white text-sm font-medium">#DormLife</span>
+</button>
+<button type="button" data-topic="studymode" class="topic-chip extra-topic hidden flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-slate-100 dark:bg-[#302839] border border-transparent px-4 active:scale-95 transition-all cursor-pointer">
+<span class="text-slate-600 dark:text-white text-sm font-medium">#StudyMode</span>
+</button>
+<button type="button" data-topic="artsnight" class="topic-chip extra-topic hidden flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-slate-100 dark:bg-[#302839] border border-transparent px-4 active:scale-95 transition-all cursor-pointer">
+<span class="text-slate-600 dark:text-white text-sm font-medium">#ArtsNight</span>
+</button>
+</div>
+</section>
+<!-- Popular Near You Section -->
+<section id="popular-section" class="mt-4">
+<div class="flex items-center justify-between px-4 pb-2 pt-4">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Popular Near You</h3>
+<div class="flex items-center text-slate-400 dark:text-[#ab9db9] text-xs font-medium">
+<span class="material-symbols-outlined text-sm mr-1">location_on</span>
+<span>Main Campus</span>
+</div>
+</div>
+<!-- Horizontal Scroller -->
+<div class="flex gap-4 overflow-x-auto px-4 py-2 hide-scrollbar snap-x snap-mandatory">
+<!-- Card 1 -->
+<a href="../post_details_comments/code.html" data-tags="examseason studymode library cs final engineeringowl" class="discover-item discover-post-card block flex-none w-72 bg-white dark:bg-[#302839] rounded-xl p-4 snap-start border border-slate-100 dark:border-white/5 shadow-sm hover:border-primary/40 transition-colors">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<div class="size-8 rounded-full bg-gradient-to-br from-blue-400 to-indigo-600" data-alt="Blue and indigo circular gradient avatar"></div>
+<div>
+<p class="text-xs font-bold text-slate-800 dark:text-white">EngineeringOwl</p>
+<p class="text-[10px] text-slate-400">200m away â€¢ 12m ago</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-lg">more_horiz</span>
+</div>
+<p class="text-sm text-slate-600 dark:text-slate-200 line-clamp-3 mb-4 leading-relaxed">
+                        Anyone know if the library is still packed? Looking for a quiet spot to grind for the CS final. #StudyMode
+                    </p>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5 text-emerald-400">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: &#39;FILL&#39; 1">local_fire_department</span>
+<span class="text-xs font-bold">142</span>
+</div>
+<div class="flex items-center gap-1.5 text-slate-400">
+<span class="material-symbols-outlined text-lg">chat_bubble</span>
+<span class="text-xs font-medium">24</span>
+</div>
+</div>
+</a>
+<!-- Card 2 -->
+<a href="../post_details_comments/code.html" data-tags="campuscoffee coffeeaddict union latte dormlife" class="discover-item discover-post-card block flex-none w-72 bg-white dark:bg-[#302839] rounded-xl p-4 snap-start border border-slate-100 dark:border-white/5 shadow-sm hover:border-primary/40 transition-colors">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<div class="size-8 rounded-full bg-gradient-to-br from-orange-400 to-red-600" data-alt="Orange and red circular gradient avatar"></div>
+<div>
+<p class="text-xs font-bold text-slate-800 dark:text-white">CoffeeAddict</p>
+<p class="text-[10px] text-slate-400">500m away â€¢ 45m ago</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-lg">more_horiz</span>
+</div>
+<p class="text-sm text-slate-600 dark:text-slate-200 line-clamp-3 mb-4 leading-relaxed">
+                        The new seasonal latte at the Union is actually 10/10. Highly recommend before they run out! â˜•ï¸
+                    </p>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5 text-emerald-400">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: &#39;FILL&#39; 1">local_fire_department</span>
+<span class="text-xs font-bold">89</span>
+</div>
+<div class="flex items-center gap-1.5 text-slate-400">
+<span class="material-symbols-outlined text-lg">chat_bubble</span>
+<span class="text-xs font-medium">12</span>
+</div>
+</div>
+</a>
+<!-- Card 3 -->
+<a href="../post_details_comments/code.html" data-tags="artsnight freshersweek designdiva exhibition arts" class="discover-item discover-post-card block flex-none w-72 bg-white dark:bg-[#302839] rounded-xl p-4 snap-start border border-slate-100 dark:border-white/5 shadow-sm hover:border-primary/40 transition-colors">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<div class="size-8 rounded-full bg-gradient-to-br from-green-400 to-teal-600" data-alt="Green and teal circular gradient avatar"></div>
+<div>
+<p class="text-xs font-bold text-slate-800 dark:text-white">DesignDiva</p>
+<p class="text-[10px] text-slate-400">1km away â€¢ 1h ago</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-lg">more_horiz</span>
+</div>
+<p class="text-sm text-slate-600 dark:text-slate-200 line-clamp-3 mb-4 leading-relaxed">
+                        Is anyone going to the exhibition at the Arts Building tonight? Thinking of stopping by after class.
+                    </p>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5 text-emerald-400">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: &#39;FILL&#39; 1">local_fire_department</span>
+<span class="text-xs font-bold">45</span>
+</div>
+<div class="flex items-center gap-1.5 text-slate-400">
+<span class="material-symbols-outlined text-lg">chat_bubble</span>
+<span class="text-xs font-medium">8</span>
+</div>
+</div>
+</a>
+</div>
+</section>
+<!-- Discovery Feed (Recommended) -->
+<section id="recommended-section" class="mt-6 px-4">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] mb-4">Recommended For You</h3>
+<div class="space-y-4">
+<div data-tags="hackathon2024 studymode examseason club ai research group" class="discover-item discover-rec-card flex gap-4 bg-white dark:bg-[#302839]/40 p-3 rounded-xl border border-slate-100 dark:border-white/5">
+<div class="size-20 bg-primary/20 rounded-lg flex-shrink-0 flex items-center justify-center" data-alt="Abstract purple geometric pattern">
+<span class="material-symbols-outlined text-emerald-400 text-3xl">groups</span>
+</div>
+<div class="flex flex-col justify-center">
+<p class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Club</p>
+<h4 class="text-base font-bold dark:text-white">AI Research Group</h4>
+<p class="text-sm text-slate-500 dark:text-[#ab9db9]">1.2k members â€¢ Active now</p>
+</div>
+</div>
+<div data-tags="freshersweek dormlife event midnight madness bbq" class="discover-item discover-rec-card flex gap-4 bg-white dark:bg-[#302839]/40 p-3 rounded-xl border border-slate-100 dark:border-white/5">
+<div class="size-20 bg-orange-400/20 rounded-lg flex-shrink-0 flex items-center justify-center" data-alt="Abstract orange geometric pattern">
+<span class="material-symbols-outlined text-orange-500 text-3xl">celebration</span>
+</div>
+<div class="flex flex-col justify-center">
+<p class="text-xs font-bold text-orange-500 uppercase tracking-wider">Event</p>
+<h4 class="text-base font-bold dark:text-white">Midnight Madness BBQ</h4>
+<p class="text-sm text-slate-500 dark:text-[#ab9db9]">Tomorrow at 11:00 PM</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Empty State -->
+<section id="discover-empty-state" class="hidden mt-8 px-4">
+<div class="bg-white dark:bg-[#302839]/40 border border-slate-100 dark:border-white/5 rounded-xl p-6 text-center">
+<span class="material-symbols-outlined text-slate-400 text-4xl mb-2">search_off</span>
+<h4 class="text-base font-bold text-slate-900 dark:text-white">No campus matches found</h4>
+<p class="text-sm text-slate-500 dark:text-[#ab9db9] mt-1 mb-4">Try another keyword or clear your active topic filter.</p>
+<button id="discover-reset-btn" type="button" class="px-4 py-2 rounded-full bg-primary text-white text-xs font-bold hover:bg-emerald-600 transition-colors">Clear filters</button>
+</div>
+</section>
+</main>
+<!-- Navigation Tab Bar (iOS style) -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-background-dark/90 backdrop-blur-xl border-t border-slate-200 dark:border-white/10 pb-6 pt-2.5 z-50">
+<div class="flex justify-around items-center max-w-lg mx-auto px-2">
+<a href="../main_feed/code.html" class="flex flex-col items-center gap-1 text-slate-400 hover:text-slate-200 transition-colors">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">Feed</span>
+</a>
+<a href="../search_and_discover/code.html" class="flex flex-col items-center gap-1 text-emerald-400">
+<span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">explore</span>
+<span class="text-[10px] font-bold">Discover</span>
+</a>
+<a href="../messages_list/code.html" class="flex flex-col items-center gap-1 text-slate-400 hover:text-slate-200 transition-colors">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="text-[10px] font-medium">Chats</span>
+</a>
+<a href="../notifications_center/code.html" class="flex flex-col items-center gap-1 text-slate-400 hover:text-slate-200 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="text-[10px] font-medium">Alerts</span>
+</a>
+<a href="../user_profile/code.html" class="flex flex-col items-center gap-1 text-slate-400 hover:text-slate-200 transition-colors">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</a>
+</div>
+</nav>
+<script>
+(function () {
+    const searchInput = document.getElementById('discover-search-input');
+    const clearBtn = document.getElementById('discover-search-clear');
+    const seeAllBtn = document.getElementById('see-all-topics-btn');
+    const topicChips = document.querySelectorAll('.topic-chip');
+    const extraTopics = document.querySelectorAll('.extra-topic');
+    const postCards = document.querySelectorAll('.discover-post-card');
+    const recCards = document.querySelectorAll('.discover-rec-card');
+    const popularSection = document.getElementById('popular-section');
+    const recommendedSection = document.getElementById('recommended-section');
+    const emptyState = document.getElementById('discover-empty-state');
+    const resetBtn = document.getElementById('discover-reset-btn');
+
+    let activeTopic = null;
+    let topicsExpanded = false;
+
+    function updateChipStyles() {
+        topicChips.forEach((chip) => {
+            const label = chip.querySelector('span');
+            const isActive = chip.dataset.topic === activeTopic;
+            if (isActive) {
+                chip.classList.remove('bg-slate-100', 'dark:bg-[#302839]', 'border-transparent');
+                chip.classList.add('bg-primary/10', 'dark:bg-primary/20', 'border-primary/30');
+                label.classList.remove('text-slate-600', 'dark:text-white', 'font-medium');
+                label.classList.add('text-emerald-400', 'font-bold');
+            } else {
+                chip.classList.remove('bg-primary/10', 'dark:bg-primary/20', 'border-primary/30');
+                chip.classList.add('bg-slate-100', 'dark:bg-[#302839]', 'border-transparent');
+                label.classList.remove('text-emerald-400', 'font-bold');
+                label.classList.add('text-slate-600', 'dark:text-white', 'font-medium');
+            }
+        });
+    }
+
+    function applyFilters() {
+        const query = (searchInput.value || '').trim().toLowerCase();
+        if (query.length > 0) {
+            clearBtn.classList.remove('hidden');
+            clearBtn.classList.add('flex');
+        } else {
+            clearBtn.classList.add('hidden');
+            clearBtn.classList.remove('flex');
+        }
+
+        let visiblePosts = 0;
+        postCards.forEach((card) => {
+            const tags = (card.dataset.tags || '').toLowerCase();
+            const text = card.textContent.toLowerCase();
+            const matchesTopic = !activeTopic || tags.includes(activeTopic);
+            const matchesQuery = !query || text.includes(query) || tags.includes(query);
+            if (matchesTopic && matchesQuery) {
+                card.classList.remove('hidden');
+                visiblePosts++;
+            } else {
+                card.classList.add('hidden');
+            }
+        });
+
+        let visibleRecs = 0;
+        recCards.forEach((card) => {
+            const tags = (card.dataset.tags || '').toLowerCase();
+            const text = card.textContent.toLowerCase();
+            const matchesTopic = !activeTopic || tags.includes(activeTopic);
+            const matchesQuery = !query || text.includes(query) || tags.includes(query);
+            if (matchesTopic && matchesQuery) {
+                card.classList.remove('hidden');
+                visibleRecs++;
+            } else {
+                card.classList.add('hidden');
+            }
+        });
+
+        popularSection.classList.toggle('hidden', visiblePosts === 0);
+        recommendedSection.classList.toggle('hidden', visibleRecs === 0);
+        emptyState.classList.toggle('hidden', visiblePosts + visibleRecs > 0);
+    }
+
+    topicChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+            const topic = chip.dataset.topic;
+            activeTopic = activeTopic === topic ? null : topic;
+            updateChipStyles();
+            applyFilters();
+        });
+    });
+
+    searchInput.addEventListener('input', applyFilters);
+
+    clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        applyFilters();
+        searchInput.focus();
+    });
+
+    resetBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        activeTopic = null;
+        updateChipStyles();
+        applyFilters();
+    });
+
+    seeAllBtn.addEventListener('click', () => {
+        topicsExpanded = !topicsExpanded;
+        extraTopics.forEach((el) => el.classList.toggle('hidden', !topicsExpanded));
+        seeAllBtn.textContent = topicsExpanded ? 'Show less' : 'See all';
+    });
+})();
+</script>
+</body></html>
